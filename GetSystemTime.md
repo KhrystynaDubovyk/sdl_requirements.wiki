@@ -1,9 +1,7 @@
 https://github.com/smartdevicelink/sdl_evolution/blob/master/proposals/0120-GetSystemTime.md
-
+# UC Diagram
 ***
-User story:
-As a `<user/who>`, I want `<what>` so that `<some reason>`
-As a navigation application, I want to establish a secure service, so that
+![Diagram](https://github.com/smartdevicelink/sdl_requirements/blob/develop/detailed_docs/SDL-HMI_API/accessories/Start_Protected_ServiceUC.png)
 ***
 
 ## Use case 1: Get real system time during security TLS/DTLS handshake
@@ -48,4 +46,12 @@ _Expected:_
 8.a.5 Handshake is failed  
 8.a.6 Secure Service is not established
 
-![Diagram](https://github.com/smartdevicelink/sdl_requirements/blob/develop/detailed_docs/SDL-HMI_API/accessories/Start_Protected_ServiceUC.png)
+# ALT VIEW
+
+|Item|Description|
+|---|---|
+|Use Case|Get real system time during security TLS/DTLS handshake|
+|Actors|Mobile App|
+|Pre Conditions|<li>Ignition on</li></ul><ul><li>Mobile App has successfully registered on the system</li>|
+|Post-conditions|The system (HMI) provides real system time|
+|Variations/Exceptional Use cases|<ul><li>HMI does not respond during timeout or sends invalid response</li><li></li></ul>|
