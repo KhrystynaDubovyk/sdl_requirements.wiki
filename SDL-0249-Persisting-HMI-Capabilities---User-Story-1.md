@@ -1,6 +1,5 @@
-
 ## Use Story 1
-As a mobile application I want to get HMI capabilities from SDL after Ignition OFF/ON cycle so that I can interact with the HMI efficiently.
+As a mobile application, I want to get HMI capabilities from SDL after Ignition OFF/ON cycle so that I can interact with the HMI efficiently.
 
 ### Acceptance Criteria 1: SDL must persist HMI capabilities in `HMICapabilitiesCacheFile` in _SmartDeviceLink.ini_ 
 
@@ -49,7 +48,7 @@ As a mobile application I want to get HMI capabilities from SDL after Ignition O
    2. If yes : 
       1. Do not overwrite the response to `HMICapabilitiesCacheFile` file.
       2. Do not send corresponding request to get HMI capabilities to HMI for subsequent ignition cycles.
-      3. Still follow rest of launch sequence.
+      3. Still follow the rest of the launch sequence.
 
 ### Acceptance Criteria 6: SDL must overwrite contents of received Dynamic APIs in hmi_capabilities_cache.json file
 
@@ -60,35 +59,6 @@ As a mobile application I want to get HMI capabilities from SDL after Ignition O
 **Then** Core must overwrite contents of received notifications in hmi_capabilities_cache.json file and use this data until ignition cycle is performed.
 
 ### Acceptance Criteria 7: SDL must delete `HMICapabilitiesCacheFile` file when a master reset is performed
-
-***
-
-## Use Story 2
-As a mobile application I want to get actual HMI capabilities from SDL after HMI SW update.
-
-### Acceptance Criteria 1: SDL must regenerate `HMICapabilitiesCacheFile` file when system SW version changes
-
-
-**Given** App sends RAI after HMI SW update 
-
-**When** SDL's local `ccpu_version` does not match with received from BC.GetSystemInfo(`ccpu_version`)
-
-**Then** 
-* SDL must delete `HMICapabilitiesCacheFile` and 
-* Send `GetCapabilities` requests for each interface (VR, TTS, UI etc) to HMI and persist the responses received from HMI to `HMICapabilitiesCacheFile`.
-* SDL must set `IsHMICooperating` to true when HMI has responded to all the HMI capabilities requests.
-* SDL must respond to all pending RAI requests from mobile application.
-
-
-### Acceptance Criteria 2: SDL must not persist capabilities after SW update if HMI doesn't respond to `GetCapabilities` requests 
-
-**When** HMI does not send response for one ore more `GetCapabilities` requests or HMI sends errors
-
-**Then** 
-* SDL must should fall back to default HMI Capabilities.
-* SDL must NOT persist those capabilities in _cache_.
-* SDL must set `IsHMICooperating` to true.
-* SDL must respond to all pending RAI requests from mobile application.
 
 
 ## Resources:
