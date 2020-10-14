@@ -9,6 +9,19 @@ As a mobile application, I want to get HMI capabilities from SDL after Ignition 
 
 **Then** SDL Core must persist HMI Capabilities received from headunit if `HMICapabilitiesCacheFile` is present in _SmartDeviceLink.ini_
 
+**_Impacted RPCs:_**
+  * UI.GetSupportedLanguages
+  * UI.GetCapabilities
+  * VR.GetSupportedLanguages
+  * VR.GetCapabilities
+  * TTS.GetSupportedLanguages
+  * TTS.GetCapabilities
+  * Buttons.GetCapabilities
+  * VehicleInfo.GetVehicleType
+  * RC.GetCapabilities
+  * UI.GetLanguage
+  * VR.GetLanguage
+  * TTS.GetLanguage
 
 ### Acceptance Criteria 2: SDL must create `HMICapabilitiesCacheFile` in case it is not present in `AppStorageFolder` in _SmartDeviceLink.ini_ 
 
@@ -50,18 +63,29 @@ As a mobile application, I want to get HMI capabilities from SDL after Ignition 
       2. Do not send corresponding request to get HMI capabilities to HMI for subsequent ignition cycles.
       3. Still follow the rest of the launch sequence.
 
-### Acceptance Criteria 6: SDL must overwrite contents of received Dynamic APIs in hmi_capabilities_cache.json file
+### Acceptance Criteria 6: SDL must overwrite contents of received Dynamic RPC in hmi_capabilities_cache.json file
 
 **Given** Mobile application already obtained HMI capabilities in the ignition cycle
 
-**When** HMI sends UI.OnLanguageChange/TTS.OnLanguageChange/VR.OnLanguageChange with changes to capabilities
+**When** HMI sends a Dynamic RPC with changes to capabilities
 
-**Then** Core must overwrite contents of received notifications in hmi_capabilities_cache.json file and use this data until ignition cycle is performed.
+**Then** Core must overwrite contents of received notifications in hmi_capabilities_cache.json file and use this data until ignition cycle is performed
+
+**_Dynamic RPCs:_**
+  * UI.OnLanguageChange
+  * VR.OnLanguageChange
+  * TTS.OnLanguageChange
 
 ### Acceptance Criteria 7: SDL must delete `HMICapabilitiesCacheFile` file when a master reset is performed
 
+**Given** All HMI Capabilities are presented in `HMICapabilitiesCacheFile` 
 
-## Resources:
+**When** HMI sends OnExitAllApplications with reason `MASTER_RESET`
+
+**Then** SDL Core must delete `HMICapabilitiesCacheFile` in AppStorageFolder in _SmartDeviceLink.ini_
+
+## Resources
+
 #### Diagrams:
 #### Req issue:
-#### Proposal:
+#### Proposal: [SDL-0249 Persisting HMI Capabilities specific to headunit](https://github.com/smartdevicelink/sdl_evolution/blob/master/proposals/0249-Persisting-HMI-Capabilities-specific-to-headunit.md)
