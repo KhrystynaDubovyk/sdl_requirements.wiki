@@ -91,5 +91,35 @@
 
 **Then** SDL Core must delete `HMICapabilitiesCacheFile` in AppStorageFolder in _SmartDeviceLink.ini_
 
+## Feature 2
+## As a mobile application, I want to get actual HMI capabilities from SDL after HMI SW update.
+
+### Scenario 1: SDL regenerates `HMICapabilitiesCacheFile` file when system SW version changes
+
+**Given** App sends RAI after HMI SW update 
+
+**When** SDL's local `ccpu_version` does not match with received from BC.GetSystemInfo(`ccpu_version`)
+
+**Then** SDL must delete `HMICapabilitiesCacheFile`  
+**And** SDL must send `GetCapabilities` requests for each interface (VR, TTS, UI, etc) to HMI and persist the responses received from HMI to `HMICapabilitiesCacheFile`  
+**And** SDL must set `IsHMICooperating` to true when HMI has responded to all the HMI capabilities requests  
+**And** SDL must respond to all pending RAI requests from mobile applications
+
+#### CCPU version changed
+![CCPU version changed](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/GeySystemInfo_ccpu_versionChanged.png)
+
+#### CCPU version did not change
+![CCPU version did not change](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/GeySystemInfo_ccpu_versionSame.png)
+
+### Scenario 2: SDL does not persist capabilities after SW update if HMI doesn't respond to `GetCapabilities` requests 
+**Given** SDL sends `GetCapabilities` requests for each interface (VR, TTS, UI, etc) to HMI
+
+**When** HMI does not send response for one ore more `GetCapabilities` requests or HMI sends errors
+
+**Then** SDL must fall back to default HMI Capabilities  
+**And** SDL must NOT persist those capabilities in cache  
+**And** SDL must set `IsHMICooperating` to true  
+**And** SDL must respond to all pending RAI requests from mobile applications
+
 ## Resources
 #### Proposal: [SDL-0249 Persisting HMI Capabilities specific to headunit](https://github.com/smartdevicelink/sdl_evolution/blob/master/proposals/0249-Persisting-HMI-Capabilities-specific-to-headunit.md)
