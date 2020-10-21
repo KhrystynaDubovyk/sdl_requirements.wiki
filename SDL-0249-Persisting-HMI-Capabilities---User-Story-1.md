@@ -1,69 +1,74 @@
-## Use Story 1
-As a mobile application, I want to get HMI capabilities from SDL after Ignition OFF/ON cycle so that I can interact with the HMI efficiently.
+## Feature 1
+## As a mobile application, I want to get HMI capabilities from SDL after Ignition OFF/ON cycle so that I can interact with the HMI efficiently.
 
-#### Acceptance Criteria 1: SDL must persist HMI capabilities in `HMICapabilitiesCacheFile` in _SmartDeviceLink.ini_ 
+**Background**
 
-**Given** During boot up mobile application requests HMI capabilities
-
-**When** SDL checks `HMICapabilitiesCacheFile` in _SmartDeviceLink.ini_ 
-
-**Then** SDL Core must persist HMI Capabilities received from headunit if `HMICapabilitiesCacheFile` is present in _SmartDeviceLink.ini_
-
-**_Impacted RPCs:_**
-  * UI.GetSupportedLanguages
-  * UI.GetCapabilities
+**Given** App requests HMI Capabilities with one of the following RPC
+  * [UI.GetSupportedLanguages](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetSupportedLanguages.png)
+  * [UI.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetCapabilities.png)
   * VR.GetSupportedLanguages
   * VR.GetCapabilities
-  * TTS.GetSupportedLanguages
-  * TTS.GetCapabilities
-  * Buttons.GetCapabilities
+  * [TTS.GetSupportedLanguages](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/TTS_GetSupportedLanguages.png)
+  * [TTS.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/TTS_GetCapabilities.png)
+  * [Buttons.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/Buttons_GetCapabilities.png)
   * VehicleInfo.GetVehicleType
-  * RC.GetCapabilities
-  * UI.GetLanguage
+  * [RC.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/RC_GetCapabilities.png)
+  * [UI.GetLanguage](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetLanguage.png)
   * VR.GetLanguage
   * TTS.GetLanguage
+#### Scenario 1: SDL Provides HMI capabilities persisted in `HMICapabilitiesCacheFile`
 
-#### Acceptance Criteria 2: SDL must create `HMICapabilitiesCacheFile` in case it is not present in `AppStorageFolder` in _SmartDeviceLink.ini_ 
+**Given** App registers after Ignition OFF/ON cycle
 
-**Given** During boot up and checking `HMICapabilitiesCacheFile` in _SmartDeviceLink.ini_ 
+**When** App requests HMI Capabilities
 
-**When** `HMICapabilitiesCacheFile` variable is null/empty in _SmartDeviceLink.ini_ 
+**Then** SDL checks `HMICapabilitiesCacheFile` in `AppStorageFolder` in [smartDeviceLink.ini](https://github.com/smartdevicelink/sdl_core/blob/master/src/appMain/smartDeviceLink.ini)  
+**And** SDL provides HMI Capabilities persisted in `HMICapabilitiesCacheFile` in the corresponding response.
 
-**Then** SDL Core must create the file and send requests to get all HMI capabilities from HMI
+---
 
-#### Acceptance Criteria 3: SDL must load the contents of `HMICapabilitiesCacheFile` 
+#### Scenario 2: SDL creates `HMICapabilitiesCacheFile` in case it is not present in `AppStorageFolder` in _SmartDeviceLink.ini_ 
 
-**Given** During boot up mobile application requests HMI capabilities
+**When** SDL checks `HMICapabilitiesCacheFile` and variable is null/empty in _SmartDeviceLink.ini_ 
 
-**When** `HMICapabilitiesCacheFile` file is present in _SmartDeviceLink.ini_
+**Then** SDL must create `HMICapabilitiesCacheFile` file  
 
-**Then** SDL Core must use that as current system HMI capabilities
+---
 
+#### Scenario 3: SDL requests HMI capabilities missing in `HMICapabilitiesCacheFile` from HMI
 
-#### Acceptance Criteria 4: SDL must request HMI capabilities missing in `HMICapabilitiesCacheFile`
+**When** Any capability requested by an app is missing in `HMICapabilitiesCacheFile`
 
-**When** Any capability is missing in `HMICapabilitiesCacheFile`
+**Then** SDL must default back to `hmi_capabilities.json` file for corresponding capability  
+**And** SDL should send requests to get these capabilities from HMI
 
-**Then** SDL Core must default back to hmi_capabilities.json file for corresponding capability and should send requests to get these capabilities from HMI
+---
 
+#### Scenario 4: SDL writes capabilities data received from HMI to `HMICapabilitiesCacheFile` file 
 
-#### Acceptance Criteria 5: SDL must check HMI capabilities provided in HMI response against existing capabilities in `HMICapabilitiesCacheFile`
+**Given**  Receiving HMI response for any of the UI/VR/TTS/Buttons/VehicleInfo/Navigation/RC capabilities
 
-**Given**  When receiving HMI response for any of the UI/VR/TTS/Buttons/VehicleInfo/Navigation/RC capabilities
+**When** SDL checks if `HMICapabilitiesCacheFile` file already has the data set received in HMI response` and `HMICapabilitiesCacheFile` file does not have the data set received in HMI response
 
-**When** SDL checks if `HMICapabilitiesCacheFile` file already has the data set received in HMI response
+**Then** SDL writes the HMI response data to `HMICapabilitiesCacheFile` file  
+**And** SDL does not send corresponding requests to get HMI capabilities to HMI for subsequent ignition cycles, follow the rest of launch sequence requests/notifications as applicable.  
+**And** SDL uses this new data set for apps/SDL Core communication until ignition cycle is performed.
 
-**Then**
-   1. If no :
-      1. Write the response data to `HMICapabilitiesCacheFile` file.
-      2. Do not send corresponding request to get HMI capabilities to HMI for subsequent ignition cycles, follow rest of launch sequence requests/notifications as applicable.
-      3. Use this new data set for usages by apps/SDL Core communication until ignition cycle is performed.
-   2. If yes : 
-      1. Do not overwrite the response to `HMICapabilitiesCacheFile` file.
-      2. Do not send corresponding request to get HMI capabilities to HMI for subsequent ignition cycles.
-      3. Still follow the rest of the launch sequence.
+---
 
-#### Acceptance Criteria 6: SDL must overwrite contents of received Dynamic RPC in hmi_capabilities_cache.json file
+#### Scenario 5:  SDL continues launching sequence if capabilities sent fom HMI are already present in `HMICapabilitiesCacheFile` file
+
+**Given**  Receiving HMI response for any of the UI/VR/TTS/Buttons/VehicleInfo/Navigation/RC capabilities
+
+**When** `HMICapabilitiesCacheFile` file already has the data set received in HMI response
+
+**Then** SDL does not overwrite the response to `HMICapabilitiesCacheFile` file  
+**And** SDL does not send corresponding request to get HMI capabilities to HMI for subsequent ignition cycles  
+**And** SDL follows the rest of the launch sequence
+
+---
+
+#### Scenario 6: SDL overwrites contents of received Dynamic RPC in hmi_capabilities_cache.json file
 
 **Given** Mobile application already obtained HMI capabilities in the ignition cycle
 
@@ -72,13 +77,13 @@ As a mobile application, I want to get HMI capabilities from SDL after Ignition 
 **Then** Core must overwrite contents of received notifications in hmi_capabilities_cache.json file and use this data until ignition cycle is performed
 
 **_Dynamic RPCs:_**
-  * UI.OnLanguageChange
-  * VR.OnLanguageChange
+  * [UI.OnLanguageChange](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_OnLanguageChange.png)
+  * [VR.OnLanguageChange](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/VR_OnLanguageChange.png)
   * TTS.OnLanguageChange
-#### UI_OnLanguageChange
-![UI_OnLanguageChange](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_OnLanguageChange.png)
 
-#### Acceptance Criteria 7: SDL must delete `HMICapabilitiesCacheFile` file when a master reset is performed
+---
+
+#### Scenario 7: SDL deletes `HMICapabilitiesCacheFile` file when a master reset is performed
 
 **Given** All HMI Capabilities are presented in `HMICapabilitiesCacheFile` 
 
@@ -87,7 +92,4 @@ As a mobile application, I want to get HMI capabilities from SDL after Ignition 
 **Then** SDL Core must delete `HMICapabilitiesCacheFile` in AppStorageFolder in _SmartDeviceLink.ini_
 
 ## Resources
-
-#### Diagrams:
-#### Req issue:
 #### Proposal: [SDL-0249 Persisting HMI Capabilities specific to headunit](https://github.com/smartdevicelink/sdl_evolution/blob/master/proposals/0249-Persisting-HMI-Capabilities-specific-to-headunit.md)
