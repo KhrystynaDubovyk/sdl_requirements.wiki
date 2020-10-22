@@ -1,5 +1,4 @@
-## Feature 1
-## As a mobile application, I want to get HMI capabilities from SDL after Ignition OFF/ON cycle so that I can interact with the HMI efficiently.
+## Feature 1: As a mobile application, I want to get HMI capabilities from SDL after Ignition OFF/ON cycle so that I can interact with the HMI efficiently
 
 **Background**
 
@@ -91,8 +90,7 @@
 
 **Then** SDL Core must delete `HMICapabilitiesCacheFile` in AppStorageFolder in _SmartDeviceLink.ini_
 
-## Feature 2
-## As a mobile application, I want to get actual HMI capabilities from SDL after HMI SW update.
+## Feature 2: As a mobile application, I want to get actual HMI capabilities from SDL after HMI SW update
 
 ### Scenario 1: SDL regenerates `HMICapabilitiesCacheFile` file when system SW version changes
 
