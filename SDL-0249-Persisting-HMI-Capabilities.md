@@ -3,16 +3,16 @@
 **Background**
 
 **Given** App requests HMI Capabilities with one of the following RPC
-  * [UI.GetSupportedLanguages](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetSupportedLanguages.png)
-  * [UI.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetCapabilities.png)
+  * UI.GetSupportedLanguages
+  * UI.GetCapabilities
   * VR.GetSupportedLanguages
   * VR.GetCapabilities
-  * [TTS.GetSupportedLanguages](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/TTS_GetSupportedLanguages.png)
-  * [TTS.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/TTS_GetCapabilities.png)
-  * [Buttons.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/Buttons_GetCapabilities.png)
+  * TTS.GetSupportedLanguages
+  * TTS.GetCapabilities
+  * Buttons.GetCapabilities
   * VehicleInfo.GetVehicleType
-  * [RC.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/RC_GetCapabilities.png)
-  * [UI.GetLanguage](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetLanguage.png)
+  * RC.GetCapabilities
+  * UI.GetLanguage
   * VR.GetLanguage
   * TTS.GetLanguage
 #### Scenario 1: SDL Provides HMI capabilities persisted in `HMICapabilitiesCacheFile`
@@ -28,7 +28,7 @@
 
 #### Scenario 2: SDL creates `HMICapabilitiesCacheFile` in case it is not present in `AppStorageFolder` in _SmartDeviceLink.ini_ 
 
-**When** SDL checks `HMICapabilitiesCacheFile` and variable is null/empty in _SmartDeviceLink.ini_ 
+**When** SDL checks `HMICapabilitiesCacheFile` and variable is null/empty in [smartDeviceLink.ini](https://github.com/smartdevicelink/sdl_core/blob/master/src/appMain/smartDeviceLink.ini)  
 
 **Then** SDL must create `HMICapabilitiesCacheFile` file  
 
@@ -73,11 +73,11 @@
 
 **When** HMI sends a Dynamic RPC with changes to capabilities
 
-**Then** Core must overwrite contents of received notifications in hmi_capabilities_cache.json file and use this data until ignition cycle is performed
+**Then** Core must overwrite contents of received notifications in `HMICapabilitiesCacheFile` file and use this data until ignition cycle is performed
 
 **_Dynamic RPCs:_**
-  * [UI.OnLanguageChange](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_OnLanguageChange.png)
-  * [VR.OnLanguageChange](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/VR_OnLanguageChange.png)
+  * UI.OnLanguageChange
+  * VR.OnLanguageChange
   * TTS.OnLanguageChange
 
 ---
@@ -88,7 +88,7 @@
 
 **When** HMI sends OnExitAllApplications with reason `MASTER_RESET`
 
-**Then** SDL Core must delete `HMICapabilitiesCacheFile` in AppStorageFolder in _SmartDeviceLink.ini_
+**Then** SDL Core must delete `HMICapabilitiesCacheFile` in AppStorageFolder in [smartDeviceLink.ini](https://github.com/smartdevicelink/sdl_core/blob/master/src/appMain/smartDeviceLink.ini)
 
 ## Feature 2: As a mobile application, I want to get actual HMI capabilities from SDL after HMI SW update
 
@@ -103,11 +103,7 @@
 **And** SDL must set `IsHMICooperating` to true when HMI has responded to all the HMI capabilities requests  
 **And** SDL must respond to all pending RAI requests from mobile applications
 
-#### CCPU version changed
-![CCPU version changed](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/GeySystemInfo_ccpu_versionChanged.png)
-
-#### CCPU version did not change
-![CCPU version did not change](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/GeySystemInfo_ccpu_versionSame.png)
+---
 
 ### Scenario 2: SDL does not persist capabilities after SW update if HMI doesn't respond to `GetCapabilities` requests 
 **Given** SDL sends `GetCapabilities` requests for each interface (VR, TTS, UI, etc) to HMI
@@ -120,4 +116,20 @@
 **And** SDL must respond to all pending RAI requests from mobile applications
 
 ## Resources
+#### Diagrams:
+**_Static RPCs:_**
+  * [UI.GetSupportedLanguages](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetSupportedLanguages.png)
+  * [UI.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetCapabilities.png)
+  * [TTS.GetSupportedLanguages](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/TTS_GetSupportedLanguages.png)
+  * [TTS.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/TTS_GetCapabilities.png)
+  * [Buttons.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/Buttons_GetCapabilities.png)
+  * [RC.GetCapabilities](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/RC_GetCapabilities.png)
+  * [UI.GetLanguage](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_GetLanguage.png)
+  * [BC.GetSystemInfo-CCPU version changed](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/GeySystemInfo_ccpu_versionChanged.png)
+  * [BC.GetSystemInfo-CCPU version did not change](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/GeySystemInfo_ccpu_versionSame.png)
+
+**_Dynamic RPCs:_**
+  * [UI.OnLanguageChange](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/UI_OnLanguageChange.png)
+  * [VR.OnLanguageChange](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/VR_OnLanguageChange.png)
+
 #### Proposal: [SDL-0249 Persisting HMI Capabilities specific to headunit](https://github.com/smartdevicelink/sdl_evolution/blob/master/proposals/0249-Persisting-HMI-Capabilities-specific-to-headunit.md)
