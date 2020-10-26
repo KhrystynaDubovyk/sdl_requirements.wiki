@@ -1,51 +1,41 @@
-## Use Story 1 Registration
-### As a user, I want to register a WebEngine projection app with WEB_VIEW app hmi type
+## Feature 1: Registration of WebEngine projection app with WEB_VIEW app hmi type
 
-#### VC1 SDL must disallow to register application with `WEB_VIEW` app hmi type if the application has no permissions in policy table
+#### Scenario 1: SDL disallows to register application with `WEB_VIEW` app hmi type if the application has no permissions in policy table
 
-#### VC2 SDL must disallow to register application with `WEB_VIEW` app hmi type only (application is not WebEngine app)
+#### Scenario 2: SDL disallows to register application with `WEB_VIEW` app hmi type only (application is not WebEngine app)
 
-#### VC3 SDL must disallow to register application with WEB_VIEW app hmi type if WEB_VIEW HMI type isn't allowed for this app in policy
+#### Scenario 3: SDL disallows to register application with WEB_VIEW app hmi type if WEB_VIEW HMI type isn't allowed for this app in policy
 
 #### VC4 SDL must disallow to register application with WEB_VIEW app hmi type only if application's permissions were revoked in policy table
 
-## Use Story 2 Activation
+## Feature 2: WebEngine(WEB_VIEW) Application Activation
 ### As a user, I want a WebEngine projection app to be presented on HMI using system templates
 
-#### VC1 SDL must activate WebEngine projection app with `AppHMIType=WEB_VIEW
+#### Scenario 1: SDL must activate WebEngine projection app with `AppHMIType=WEB_VIEW
 
-## Use Story 3 Adding a command
+## Feature 3: WebEngine(WEB_VIEW) Application Adding a command
 ### As a user, I want to be able to add a command to WebEngine application's menu
 
 #### VC1 SDL must transfer AddCommand request from WebEngine projection app to HMI
 #### VC2 SDL must transfer ShowAppMenu request from WebEngine projection app to HMI when **MENU** button is selected by the user
 #### VC3 SDL must transfer CloseApplication request from WebEngine projection app to HMI if the app does not use commands
 
-## Use Story 4 Adding sub-menu
+## Feature 4: WebEngine(WEB_VIEW) Application Adding sub-menu
 ### As a user, I want to be able to add a sub-menu to WebEngine(`WEB_VIEW`) projection application's menu
 
 #### VC1 SDL must transfer AddSubMenu request from WebEngine(`WEB_VIEW`) projection app to HMI
 #### VC2 SDL must transfer ShowAppMenu request from WebEngine(`WEB_VIEW`) projection app to HMI when **MENU** button is selected by the user
 #### VC2 SDL must transfer CloseApplication request from WebEngine(`WEB_VIEW`) projection app to HMI if app does not usesub menus
 
-[AddSubMenuWebEngineApp](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/AddSubMenuWebEngineApp.png)
-
-## Use Story 5 Interacting with pop-ups
-### As a user, I want to be able to interact with pop-ups on WEB_VIEW template
+## Feature 5: WebEngine(WEB_VIEW) Application Interacting with pop-ups on WEB_VIEW template
 
 #### VC1 SDL must transfer Alet/PerformInteraction requests as assigned
-[Alert](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/AlertLocalWebApp.png)
 
-![PerformInteractionWebEngineApp](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/PerformInteractionWebEngineApp.png)
-
-## Use Story 5 Changing template 
-### As a user, I want to change a template of WebEngine app 
+## Feature 6: WebEngine(WEB_VIEW) Application Changing template 
 
 #### VC1 SDL must transfer Show request from WebEngine(`WEB_VIEW`) projection app to HMI
 
-![ShowWEB_VIEW](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/ShowWEB_VIEW.png)
-
-## Use Story 6 Adding widgets
+## Feature 7: WebEngine(WEB_VIEW) Application Adding widgets
 ### As a WebEngine(`WEB_VIEW`) projection app I want to add a widget 
 
 #### VC1 SDL must transfer CreateWindow from WebEngine(`WEB_VIEW`) projection app to HMI
@@ -56,10 +46,7 @@
 
 #### VC4 SDL must transfer OnSystemCapabilityUpdated(affected window) from HMI to WebEngine(`WEB_VIEW`) projection app
 
-![Create widget](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/CreateWindowLocalWebApp.png)
-
-## Use Story 7 Deactivation
-## As a user I want to deactivate WebEngine projection app 
+## Feature 8: WebEngine(WEB_VIEW) Application Deactivation
 
 #### VC1 SDL must send OnHMIStatus(NONE) to WebEngine(`WEB_VIEW`) projection app 
 
@@ -68,3 +55,12 @@ SDL must
 * send BasicCommunication.OnAppUnregistered(unexpectedDisconnect: false) to HMI
 * OnAppInterfaceUnregistered(reason="RESOURCE_CONSTRAINT") to WebEngine(`WEB_VIEW`) projection app
 and close mobile connection
+
+## Resources
+#### Diagrams:
+  * [AddSubMenuWebEngineApp](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/AddSubMenuWebEngineApp.png)
+  * [AlertWebEngineApp](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/AlertLocalWebApp.png)
+  * [PerformInteractionWebEngineApp](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/PerformInteractionWebEngineApp.png)
+  * [ShowWebEngineApp](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/ShowWEB_VIEW.png)
+  * [Create widget](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/CreateWindowLocalWebApp.png)
+#### Proposal: [SDL-0273 WebEngine Projection mode](https://github.com/smartdevicelink/sdl_evolution/blob/master/proposals/0273-webengine-projection-mode.md)
