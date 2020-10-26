@@ -50,4 +50,15 @@
 #### Scenario 2: In the case that after reverting the subscription, there is no application subscribed to a certain module type, SDL should send GetInteriorVehicleData (subscribe=false) to HMI and clear cache for this module type
 
 ## Resources
+#### Diagrams:
+  * [one_moduleType_without_moduleId](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/01%20one_moduleType_without_moduleId.png)
+  * [two_apps_different_moduleTypes](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/02%20two_apps_different_moduleTypes.png)
+  * [double_subscription_without_moduleId](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/03%20double_subscription_without_moduleId.png)
+  * [double_subscription_without_moduleId](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/04%20double_subscription_without_moduleId.png)
+  * [RAI2_after_erroneous_response_from_HMI](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/05%20RAI2_after_erroneous_response_from_HMI.png)
+  * [resumption_of_two_RPCs_AddSubMenu&GIVD](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/06%20resumption_of_two_RPCs_AddSubMenu%26GIVD.png)
+  * [error_to_one_of_interior_vehicle_data_Moduletype](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/07%20error_to_one_of_interior_vehicle_data_Moduletype.png)
+  * [IVD_subscription_without_response_different_moduleTypes_2_apps](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/08%20IVD_subscription_without_response_different_moduleTypes_2_apps.png)
+  * [erroneous_response_same_moduleTypes_different_moduleIds_2_apps](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/09%20erroneous_response_same_moduleTypes_different_moduleIds_2_apps.png)
+  * [erroneous_response_2_apps_waiting_for_IVD_response_for_app2](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/10%20erroneous_response_2_apps_waiting_for_IVD_response_for_app2.png)
 #### Proposal: [SDL-0188 Interior Vehicle Data resumption](https://github.com/smartdevicelink/sdl_evolution/blob/master/proposals/0188-get-interior-data-resumption.md)
