@@ -1,3 +1,5 @@
+![VehicleData](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/VehicleData_UC.png)
+
 ## Feature 1: As a mobile app, I want to get the current value of VehicleData param(s)
 
 #### Scenario 1: SDL transfers valid and allowed by Policies request to HMI
@@ -6,7 +8,7 @@
 
 **When** App sends GetVehicleData request 
 
-**Then** SDL must validate the request 
+**Then** SDL must validate the request  
 **And** transfer it to HMI  
 **And** respond with received resultCode from HMI to the app
 
