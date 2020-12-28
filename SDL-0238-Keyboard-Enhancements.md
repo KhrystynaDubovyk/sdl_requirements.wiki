@@ -82,14 +82,14 @@ _Steps:_
 1. Application needs a user to enter some value
 
 _Expected:_  
-2. User enters characters
-3. HMI sends UI.OnKeyboardInput(`INPUT_KEY_MASK_DISABLED`) notification to SDL
+2. User enters characters  
+3. HMI sends UI.OnKeyboardInput(`INPUT_KEY_MASK_DISABLED`) notification to SDL  
 4. SDL transfers the notification to mobile application  
 5. Characters are displayed not masked on the HMI  
-6. 'Mask' key button is observed on HMI keyboard
+6. 'Mask' key button is observed on HMI keyboard  
 7. User taps the key to mask the entered characters  
-8. HMI sends UI.OnKeyboardInput(`INPUT_KEY_MASK_ENABLED`) notification to SDL
-9. SDL transfers the notification to mobile application
+8. HMI sends UI.OnKeyboardInput(`INPUT_KEY_MASK_ENABLED`) notification to SDL  
+9. SDL transfers the notification to mobile application  
 10. Characters are displayed masked on the HMI
 
 ---
