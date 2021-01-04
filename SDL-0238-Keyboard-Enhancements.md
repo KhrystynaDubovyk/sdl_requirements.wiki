@@ -92,6 +92,7 @@ _Expected:_
 9. SDL transfers the notification to mobile application  
 10. Characters are displayed masked on the HMI
 
+![KeyboardEventInputKeyMask](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/KeyboardEventInputKeyMask.png)
 ---
 
 ## Use Case 2: Supporting special characters at the root level of the keyboard 
@@ -148,6 +149,8 @@ _Expected:_
 1.b.2 HMI sends "WARNING" response, with "info" text as "Some symbols might not be supported by system"  
 1.b.3 SDL transfers received response from HMI to the application
 
+![SetGlobalPropertiesCustomizeKeys](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/SetGlobalPropertiesCustomizeKeys.png)
+---
 ## Use Case 4: Resumption of keyboard settings
 
 _Pre-conditions:_
@@ -165,4 +168,4 @@ _Expected:_
 2. SDL starts data resumption process for the app
 3. SDL sends values for `KeyboardProperties` previously set by the app within UI.SetGlobalProperties request to HMI
 
-
+![SetGlobalPropertiesResumptionKeyboardProperties](https://github.com/KhrystynaDubovyk/sdl_requirements/blob/master/detailed_docs/accessories/SetGlobalPropertiesResumptionKeyboardProperties.png)
